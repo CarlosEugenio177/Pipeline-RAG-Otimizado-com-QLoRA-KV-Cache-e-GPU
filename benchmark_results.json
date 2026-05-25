@@ -1,38 +1,30 @@
-{
-  "status": "blocked_by_missing_runtime_dependencies",
-  "executed_at": "2026-05-23",
-  "gpu": {
-    "name": "NVIDIA GeForce RTX 3060",
-    "total_vram_mb": 12288,
-    "used_vram_before_benchmark_mb": 862,
-    "driver_version": "596.36",
-    "cuda_reported_by_nvidia_smi": "13.2"
+[
+  {
+    "name": "sem_kv_cache",
+    "status": "skipped_safety",
+    "input_tokens": 4000,
+    "generated_tokens": 50,
+    "load_memory_mb": 436.28515625,
+    "peak_memory_mb": null,
+    "elapsed_seconds": null,
+    "tokens_per_second": null,
+    "use_cache": false,
+    "flash_attention_requested": false,
+    "flash_attention_active": false,
+    "error": "Etapa sem KV Cache pulada para evitar travar a RTX 3060. Contexto=4000 tokens; limite seguro=2048. Use --unsafe-run-no-cache apenas se aceitar risco de OOM/travamento."
   },
-  "python": {
-    "executable": "C:\\Users\\carlo\\AppData\\Roaming\\uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
-    "version": "3.13.13"
-  },
-  "missing_modules": [
-    "torch",
-    "transformers",
-    "bitsandbytes",
-    "accelerate"
-  ],
-  "available_modules": {
-    "torch": false,
-    "transformers": false,
-    "bitsandbytes": false,
-    "accelerate": false,
-    "flash_attn": false,
-    "peft": false
-  },
-  "attempted_command": "uv run python lab10_pipeline.py",
-  "benchmark_metrics": {
-    "quantized_model_load_vram_mb": null,
-    "without_kv_cache_elapsed_seconds": null,
-    "without_kv_cache_peak_vram_mb": null,
-    "with_kv_cache_flashattention_elapsed_seconds": null,
-    "with_kv_cache_flashattention_peak_vram_mb": null
-  },
-  "note": "O benchmark real nao foi executado porque o ambiente atual nao contem as bibliotecas exigidas e foi solicitado explicitamente que nenhum pip install fosse feito."
-}
+  {
+    "name": "kv_cache_flashattention",
+    "status": "ok",
+    "input_tokens": 4031,
+    "generated_tokens": 50,
+    "load_memory_mb": 436.28515625,
+    "peak_memory_mb": 2596.16455078125,
+    "elapsed_seconds": 8.533283000000665,
+    "tokens_per_second": 5.859409561360628,
+    "use_cache": true,
+    "flash_attention_requested": true,
+    "flash_attention_active": false,
+    "error": null
+  }
+]

@@ -1,0 +1,15 @@
+# RTX 3060 / Windows: use PyTorch com CUDA, nao a build CPU.
+# Se voce ja instalou torch CPU, remova antes:
+# python -m pip uninstall -y torch
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+transformers
+accelerate
+bitsandbytes
+peft
+safetensors
+sentencepiece
+
+# Opcional: necessario para attn_implementation="flash_attention_2".
+# Em Windows, normalmente exige build/instalacao especifica para CUDA e PyTorch.
+# flash-attn
